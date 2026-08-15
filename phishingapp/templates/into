@@ -1,0 +1,279 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="home-body">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-inner">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img src="../img/download.jpg" alt="Logo">
+    </div>
+
+    <!-- Menu -->
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Contact.html">Contact</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+
+    <!-- Right buttons -->
+    <div class="nav-actions">
+      <a href="Login.html" class="navlogin">Login</a>
+      <a href="Registration.html" class="navregister">Register</a>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+  <div class="hero-box">
+    <h2>Welcome to Phishing Detection System</h2>
+    <p>
+      A phishing website pretends to be legitimate to steal personal information
+      such as passwords, banking details, and security credentials.
+      Always verify the URL and avoid entering data on suspicious websites.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer>
+
+</body>
+</htm
+<body style="background-image:url('../img/bb1.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+
+background: linear-gradient(90deg,#0f766e, #14b8a6);
+
+
+
+
+<body style="background-image:url('../img/bb1.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;"> --> -- {% endcomment %}
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('/static/img/po.jpg') no-repeat center center/cover;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: linear-gradient(90deg, #1abc9c, #16a085);
+}
+
+.logout-btn {
+    background: #2ecc71;
+    padding: 8px 16px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.header h1 {
+    font-size: 40px;
+}
+
+.header p {
+    opacity: 0.8;
+}
+
+/* STATS */
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 200px;
+    backdrop-filter: blur(10px);
+}
+
+/* ACTION CARDS */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px;
+    flex-wrap: wrap;
+}
+
+.action-card {
+    background: rgba(255,255,255,0.2);
+    padding: 25px;
+    border-radius: 15px;
+    width: 250px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.action-card a {
+    display: inline-block;
+    margin-top: 10px;
+    background: #2ecc71;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: white;
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="/static/css/style1.css">
+</head>
+
+<body style="background-image:url('/static/img/fed.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Home</h2>
+    <a href="/logout/" class="logout-btn">Logout</a>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your phishing detection system</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+    <div class="card">
+        <h3>Users</h3>
+        <h2>{{users|length}}</h2>
+    </div>
+
+    <div class="card">
+        <h3>URL Patterns</h3>
+        <h2>{{urlpattern|length}}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Feedback</h3>
+        <h2>{{feedback|length}}</h2>
+    </div>
+</div>
+
+<!-- ACTION CARDS -->
+<div class="actions">
+
+    <div class="action-card">
+        <h3>Users</h3>
+        <p>Manage registered users</p>
+        <a href="/usersview/">Open</a>
+    </div>
+
+    <div class="action-card">
+        <h3>URL Pattern</h3>
+        <p>Analyze phishing URL patterns</p>
+        <a href="/viewurl/">Open</a>
+    </div>
+
+    <div class="action-card">
+        <h3>Feedback</h3>
+        <p>Review user feedback</p>
+        <a href="/feedbackview/">Open</a>
+    </div>
+
+</div>
+
+{% comment %} <div class="table-section" id="users">
+    <h2>Users</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Action</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{u.uid}}</td>
+            <td>{{u.name}}</td>
+            <td>{{u.email}}</td>
+            <td>
+                <a href="/deleteuser/?id={{u.uid}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="table-section" id="feedback">
+    <h2>Feedback</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Details</th><th>Action</th>
+        </tr>
+        {% for f in feedback %}
+        <tr>
+            <td>{{f.fid}}</td>
+            <td>{{f.name}}</td>
+            <td>{{f.email}}</td>
+            <td>{{f.details}}</td>
+            <td>
+                <a href="/deletefeedback/?id={{f.fid}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="table-section" id="url">
+    <h2>URL Patterns</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Structure</th><th>Type</th><th>Sector</th><th>Action</th>
+        </tr>
+        {% for u in urlpattern %}
+        <tr>
+            <td>{{u.id}}</td>
+            <td>{{u.urlstructure}}</td>
+            <td>{{u.urltype}}</td>
+            <td>{{u.sectortype}}</td>
+            <td>
+                <a href="/deleteurl/?id={{u.id}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div> {% endcomment %}
+
+</body>
+</html>
+

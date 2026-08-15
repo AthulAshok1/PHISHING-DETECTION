@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="/static/css/style1.css">
+</head>
+
+
+<body class="admin-body">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar1">
+    <div class="logo">
+        <h2>Admin Panel</h2>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/adminpage/" style="margin-right:160px;">Home</a></li>
+    </ul>
+
+    <div class="nav-actions">
+        <a href="/logout/">Logout</a>
+    </div>
+</nav>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="table-wrapper">
+
+    <div class="table-header">
+        <h2>👥 View Feedback</h2>
+        <p>View all the Feedback</p>
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>        <tr>
+            <th>Name</th>
+          <th>Email</th>
+          <th>Feedback</th>
+          <th>Action</th>
+        </tr>
+        {% for i in a %}
+        <tr>
+          <td>{{i.name}}</td>
+          <td>{{i.email}}</td>
+          <td>{{i.details}}</td>
+          <td>
+                        <a href="/deletfeedback/?id={{i.fid}}" class="delete-btn">Delete</a>
+                    </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div> 
+    {% comment %} <table class="feedback-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Feedback</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for i in a %}
+        <tr>
+          <td>{{i.name}}</td>
+          <td>{{i.email}}</td>
+          <td>{{i.details}}</td>
+          <td>
+                        <a href="/deleteuser/?id={{u.uid}}" class="delete-btn">Delete</a>
+                    </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table> {% endcomment %}
+ 

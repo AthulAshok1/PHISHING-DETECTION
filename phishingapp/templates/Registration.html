@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   {% load static %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration</title>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+<body style="background-image:url('/static/img/reg5.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+<!-- Header -->
+
+  <div class="nav-spacer"></div>
+
+<!-- Navbar -->
+{% comment %} <nav class="navbar">
+  <!-- <div class="navbar-inner"> -->
+
+    <div class="nav-spacer"></div>
+
+    <ul class="nav-links1">
+      <li><a href="/index/">Home</a></li>
+      <li><a href="/About/">About</a></li>
+      <li><a href="/Contact/">Contact</a></li>
+    </ul>
+
+  </div>
+</nav> {% endcomment %}
+
+<!-- Registration Card -->
+<div class="register-box">
+
+  <h2>Create Your Account</h2>
+  <p class="subtitle">Join the Phishing Detection System</p>
+
+  <form action="/registrationaction/" onSubmit="return check();">
+
+    <div class="input-field">
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-field">
+      <label>Username</label>
+      <input type="text" placeholder="Choose a username" name="username" id="tname"  required>
+    </div>
+
+    <div class="input-field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+    </div>
+
+    <div class="input-field">
+      <label>Confirm Password</label>
+      <input type="password" name="cpassword" placeholder="Re-enter password" required>
+    </div>
+
+    <button type="submit" class="btn-register">Register</button>
+
+    <p class="login-text">
+      Already have an account?
+      <a href="/Login/">Login here</a>
+    </p>
+
+  </form>
+</div>
+
+<!-- Footer -->
+{% comment %} <footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer> {% endcomment %}
+
+<script type="text/javascript">
+  function check(){
+    var letters=/^[a-z  A-Z]+$/;
+    if(!document.getElementById("tname").value.match(letters))
+    {
+      alert('user name contains only alphabet spaces and underscore');
+      return false;
+
+    }
+    else
+    {
+      return true;
+    }
+  }
+
+</script>
+
+</body>
+</html>

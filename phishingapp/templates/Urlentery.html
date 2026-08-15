@@ -1,0 +1,208 @@
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL ENTRY</title>
+           <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body style="background-image:url('/static/img/about2.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+  
+  <nav class="navbar">
+  <!-- <div class="navbar-inner"> -->
+    <div class="nav-spacer"></div>
+
+    <ul class="nav-links1">
+      <li><a href="/userpage/">Home</a></li>
+      {% comment %} <li><a href="/About/">About</a></li> {% endcomment %}
+{% comment %}       
+    </ul>
+  </div>
+</nav>
+    </div>
+    
+     <div class="container">
+    <h1>Url Entery</h1>
+
+
+    <form action="/checkurl/" method="get">
+    <input type="text" name="url" placeholder="Enter URL" required>
+    <button type="submit">Check</button>
+</form>
+
+    <!-- 🔊 AUDIO FILE -->
+    <audio id="alertSound" src="/static/sound/alert.mp3"></audio>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 Accuracy System — All Rights Reserved</p>
+    </footer> {% endcomment %}
+
+    {% comment %} <!-- 🔊 SCRIPT -->
+  <audio id="alertSound" src="/static/sound/alert.mp3"></audio>
+
+<!-- 🔴 ALERT BOX -->
+<div id="alertBox" style="
+    display:none;
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:red;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    font-size:18px;
+    z-index:1000;">
+    ⚠️ Phishing site detected!
+</div>
+
+<script>
+window.onload = function() {
+    if (localStorage.getItem("phishing") === "true") {
+
+        let audio = document.getElementById("alertSound");
+        let box = document.getElementById("alertBox");
+
+        // 🔊 Try to play sound immediately
+        audio.play().catch(() => {
+            // fallback if blocked
+            document.body.addEventListener("click", function () {
+                audio.play();
+            }, { once: true });
+        });
+
+        // 🔴 show alert box
+        box.style.display = "block";
+
+        // hide after 5 sec
+        setTimeout(() => {
+            box.style.display = "none";
+        }, 5000);
+
+        localStorage.removeItem("phishing");
+    }
+};
+</script> {% endcomment %}
+
+    {% comment %} <form>
+      <div class="form-group">
+        
+        <input type="text" placeholder="URL Address" required>
+      </div>
+
+
+      <button type="submit">Submit</button>
+   
+  </div> {% endcomment %}
+  {% comment %} <footer>
+    <p>© 2025 Accuracy System — All Rights Reserved</p>
+  </footer>
+</body>
+</html> {% endcomment %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>URL Checker</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+{% comment %} <body style="background-image:url('/static/img/pp.jpg.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;"> {% endcomment %}
+
+<body class="entry-body">
+
+<nav class="navbar">
+  <ul class="nav-links1">
+    <li><a href="/userpage/">Home</a></li>
+  </ul>
+</nav>
+
+<div class="entry-container">
+
+  <h1>🔗 URL  Scanner</h1>
+  <p class="subtitle">Enter a URL to analyze safety</p>
+
+  <!-- FORM -->
+  <form action="/checkurl/" method="get" onsubmit="return startScan(event)">
+    <input type="text" name="url" placeholder="Enter URL..." required>
+    <button type="submit">Scan Now</button>
+  </form>
+
+  <!-- LOADER -->
+  <div id="loader" class="loader-box">
+    <div class="spinner"></div>
+    <p>Scanning URL for threats...</p>
+  </div>
+
+  <!-- SAFE -->
+  {% if result == "safe" %}
+  <div class="result-box safe" id="safeBox">
+    ✅ This site is safe. Redirecting...
+  </div>
+  {% endif %}
+
+  <!-- PHISHING -->
+  {% if result == "phishing" %}
+  <div class="result-box danger" id="alertBox">
+    ⚠️ Phishing detected!
+  </div>
+  <audio id="alertSound" src="/static/sound/alert.mp3"></audio>
+  {% endif %}
+
+</div>
+{% comment %} 
+<footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer> {% endcomment %}
+<script>
+function startScan(event) {
+    event.preventDefault(); // ⛔ stop immediate submit
+
+    let loader = document.getElementById("loader");
+    loader.style.display = "block";
+
+    // disable button (optional)
+    document.querySelector("button").innerText = "Scanning...";
+    document.querySelector("button").disabled = true;
+
+    // ⏳ DELAY (CHANGE TIME HERE)
+    setTimeout(() => {
+        event.target.submit(); // ✅ submit after delay
+    }, 1000);  // 3 seconds (you can change)
+
+    return false;
+}
+
+window.onload = function() {
+
+    let loader = document.getElementById("loader");
+    if(loader) loader.style.display = "none";
+
+    // SAFE REDIRECT
+    let safeBox = document.getElementById("safeBox");
+    if(safeBox){
+        setTimeout(() => {
+            window.location.href = "/Accuracy/?safe={{safe_score}}&url={{url}}";
+        }, 2000);
+    }
+
+    // PHISHING ALERT
+    let alertBox = document.getElementById("alertBox");
+    let audio = document.getElementById("alertSound");
+
+    if(alertBox && audio){
+        audio.play().catch(() => {
+            document.body.addEventListener("click", () => audio.play(), {once:true});
+        });
+
+        setTimeout(() => {
+            alertBox.style.display = "none";
+        }, 4000);
+    }
+};
+</script>
+
+</body>
+</html>

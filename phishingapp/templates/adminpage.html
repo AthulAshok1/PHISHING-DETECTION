@@ -1,0 +1,277 @@
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="/static/css/style1.css">
+</head>
+
+<body style="background-image:url('/static/img/fed.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+<div class="navbar">
+    <h2>Home</h2>
+    <a href="/logout/" class="logout-btn">Logout</a>
+</div>
+
+
+<div class="header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your phishing detection system</p>
+</div> {% endcomment %}
+
+<!-- STATS -->
+{% comment %} <div class="stats">
+    <div class="card">
+        <h3>Users</h3>
+        <h2>{{users|length}}</h2>
+    </div>
+
+    <div class="card">
+        <h3>URL Patterns</h3>
+        <h2>{{urlpattern|length}}</h2>
+    </div>
+
+    <div class="card">
+        <h3>Feedback</h3>
+        <h2>{{feedback|length}}</h2>
+    </div>
+</div>
+
+<!-- ACTION CARDS -->
+<div class="actions">
+
+    <div class="action-card">
+        <h3>Users</h3>
+        <p>Manage registered users</p>
+        <a href="/usersview/">Open</a>
+    </div>
+
+    <div class="action-card">
+        <h3>URL Pattern</h3>
+        <p>Analyze phishing URL patterns</p>
+        <a href="/viewurl/">Open</a>
+    </div>
+
+    <div class="action-card">
+        <h3>Feedback</h3>
+        <p>Review user feedback</p>
+        <a href="/feedbackview/">Open</a>
+    </div>
+
+</div> {% endcomment %}
+
+{% comment %} <div class="table-section" id="users">
+    <h2>Users</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Action</th>
+        </tr>
+        {% for u in users %}
+        <tr>
+            <td>{{u.uid}}</td>
+            <td>{{u.name}}</td>
+            <td>{{u.email}}</td>
+            <td>
+                <a href="/deleteuser/?id={{u.uid}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="table-section" id="feedback">
+    <h2>Feedback</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Name</th><th>Email</th><th>Details</th><th>Action</th>
+        </tr>
+        {% for f in feedback %}
+        <tr>
+            <td>{{f.fid}}</td>
+            <td>{{f.name}}</td>
+            <td>{{f.email}}</td>
+            <td>{{f.details}}</td>
+            <td>
+                <a href="/deletefeedback/?id={{f.fid}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="table-section" id="url">
+    <h2>URL Patterns</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Structure</th><th>Type</th><th>Sector</th><th>Action</th>
+        </tr>
+        {% for u in urlpattern %}
+        <tr>
+            <td>{{u.id}}</td>
+            <td>{{u.urlstructure}}</td>
+            <td>{{u.urltype}}</td>
+            <td>{{u.sectortype}}</td>
+            <td>
+                <a href="/deleteurl/?id={{u.id}}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div> {% endcomment %}
+
+{% comment %} </body>
+</html> {% endcomment %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    {% load static %}
+    <link rel="stylesheet" href="/static/css/style1.css">
+</head>
+
+<body class="admin-body">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar1">
+
+  <div class="logo">
+    <h2>Admin Panel</h2>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="/adminpage" style="margin-right:160px;">Home</a></li>
+    {% comment %} <li><a href="/usersview/">Users</a></li>
+    <li><a href="/viewurl/">URL Pattern</a></li>
+    <li><a href="/feedbackview/">Feedback</a></li> {% endcomment %}
+  </ul>
+
+  <div class="nav-actions">
+    <a href="/logout/">Logout</a>
+  </div>
+
+</nav>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard-wrapper">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+        <h1>Admin Dashboard</h1>
+        <p>Manage your phishing detection system</p>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Users</h3>
+            <h2>{{users|length}}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>URL Patterns</h3>
+            <h2>{{urlpattern|length}}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Feedback</h3>
+            <h2>{{feedback|length}}</h2>
+        </div>
+    </div>
+
+    <!-- ACTION CARDS -->
+    <div class="admin-grid">
+
+        <div class="admin-card">
+            <div class="icon">👤</div>
+            <h3>Users</h3>
+            <p>Manage registered users</p>
+            <a href="/usersview/">Open</a>
+        </div>
+
+        <div class="admin-card">
+            <div class="icon">🔗</div>
+            <h3>URL Pattern</h3>
+            <p>Analyze phishing URL patterns</p>
+            <a href="/viewurl/">Open</a>
+        </div>
+
+        <div class="admin-card">
+            <div class="icon">💬</div>
+            <h3>Feedback</h3>
+            <p>Review user feedback</p>
+            <a href="/feedbackview/">Open</a>
+        </div>
+
+    </div>
+    <div class="charts-section">
+
+  <!-- ✅ MODERN SYSTEM OVERVIEW -->
+  <div class="chart-card modern-overview">
+
+    <h3>📊 System Overview</h3>
+
+    <div class="overview-item">
+      <div class="overview-top">
+        <span>👥 Customers</span>
+        <span>82%</span>
+      </div>
+      <div class="bar">
+        <div class="fill fill1"></div>
+      </div>
+    </div><br>
+
+    <div class="overview-item">
+      <div class="overview-top">
+        <span>💬 Feedback</span>
+        <span>55%</span>
+      </div>
+      <div class="bar">
+        <div class="fill fill2"></div>
+      </div>
+    </div><br>
+
+    <div class="overview-item">
+      <div class="overview-top">
+        <span>🔗 URL Patterns</span>
+        <span>1%</span>
+      </div>
+      <div class="bar">
+        <div class="fill fill3"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUICK ACCESS (KEEP SAME) -->
+  <div class="chart-card">
+    <h3>Quick Access</h3>
+    <ul class="quick-links">
+      <li><a href="/UrlPattern/">Manage URL Pattern</a></li>
+      <li><a href="/usersview/">Open Customer View</a></li>
+      <li><a href="/feedbackview/">Open Feedback View</a></li>
+    </ul>
+  </div>
+
+</div>
+
+      {% comment %} <div class="chart-card">
+        <h3>Quick Access</h3>
+        <ul class="quick-links">
+          <li><a href="/urlpattern/">Manage URL Pattern</a></li>
+          <li><a href="/customer/">Open Customer View</a></li>
+          <li><a href="/feedbackview/">Open Feedback View</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+</div> {% endcomment %}
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

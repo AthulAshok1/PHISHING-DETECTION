@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accuracy Result</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="background-image:url('/static/img/ko.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <ul class="nav-links1">
+    <li><a href="/userpage/">Home</a></li>
+    {% comment %} <li><a href="/About/">About</a></li> {% endcomment %}
+  </ul>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<div class="accuracy-pro-container">
+
+  <h1>🔐 Website Safety Result</h1>
+  <p class="subtitle">Smart phishing detection analysis</p>
+
+  <!-- RESULT -->
+  <div class="result-section">
+    <h2 id="resultValue">0%</h2>
+    <span id="statusBadge" class="badge">Checking...</span>
+  </div>
+
+  <!-- CHART -->
+  <div class="chart-box">
+    <canvas id="myChart"></canvas>
+  </div>
+
+  <p class="info-text">
+    This result is based on phishing detection patterns.
+  </p>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+{% comment %} <footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer> {% endcomment %}
+
+<!-- ===== SCRIPT ===== -->
+<script>
+window.onload = function() {
+
+    let safe = parseInt("{{ safe|default:0 }}");
+    let risk = parseInt("{{ risk|default:0 }}");
+
+    console.log("SAFE:", safe);
+
+    // COUNT ANIMATION
+    let count = 0;
+    let interval = setInterval(() => {
+        if (count >= safe) {
+            clearInterval(interval);
+        } else {
+            count++;
+            document.getElementById("resultValue").innerText = count + "%";
+        }
+    }, 20);
+
+    // STATUS BADGE
+    let badge = document.getElementById("statusBadge");
+
+    if (safe > 60) {
+        badge.innerText = "SAFE";
+        badge.className = "badge safe";
+    } else {
+        badge.innerText = "RISKY";
+        badge.className = "badge risk";
+    }
+
+    // CHART
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Safe', 'Risk'],
+            datasets: [{
+                data: [safe, risk],
+                backgroundColor: ['#22c55e', '#ef4444'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            cutout: '70%',
+            animation: {
+                duration: 1500
+            },
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+};
+</script>
+</body>
+</html>

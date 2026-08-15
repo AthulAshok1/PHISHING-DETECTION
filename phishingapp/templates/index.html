@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% load static  %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home</title>
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+
+ <body> 
+
+<!-- NAVBAR -->
+<nav class="navbar1">
+  <div class="navbar-inner">
+
+    <div class="logo">
+  <img src="/static/img/download.jpg" alt="Logcontent" width="80px" style="margin-left:-195px;">
+</div>
+<div class="navbar-inner">
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="/About/?from=index">About</a></li>
+      <li><a href="/Contact/?from=index">Contact</a></li>
+      {% comment %} <li><a href="/feedback/">Feedback</a></li>
+      <li><a href="/Urlentery/">Url Entery</a></li>
+      <li><a href="/UrlPattern/">Url Pattern</a></li>
+      <li><a href="/Accuracy/">Accuracy</a></li>
+      <li><a href="/feedbackview/">Feedback View</a></li> {% endcomment %}
+      
+    </ul>
+</div>
+     <div class="nav-actions">
+    <a href="/Login/" >Login</a>
+  </div>
+    <div class="nav-actions2">
+    <a href="/Registration/" >Register</a>
+  </div>
+
+  </div>
+</nav>
+
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-box">
+      <h1>Welcome to the Phishing Detection System</h1>
+      <p>
+        Protect your personal data from fraudulent websites. Our system helps you
+        identify suspicious links before you enter sensitive information — stay alert
+        and browse safely.
+      </p>
+      <div class="hero-actions">
+        {% comment %} <a href="/Urlentery/" class="hero-btn primary">Start Scan</a> {% endcomment %}
+        <a href="/About/" class="hero-btn outline">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Background Slider -->
+<div class="bg-slider">
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+</div>
+
+<!-- Dark overlay -->
+<div class="bg-overlay"></div>
+
+
+
+
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

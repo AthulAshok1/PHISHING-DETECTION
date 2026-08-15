@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static  %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+
+  <body style="background-image:url('/static/img/ll.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+  <div class="container">
+    <h1>Login Page</h1>
+
+
+  <div class="nav-spacer"></div>
+
+<!-- Navbar -->
+{% comment %} <nav class="navbar">
+  
+
+    <div class="nav-spacer"></div>
+
+    
+    <ul class="nav-links1">
+      <li><a href="/index/">Home</a></li>
+      <li><a href="/About/">About</a></li>
+      <li><a href="/Contact/">Contact</a></li>
+    </ul>
+
+<div class="navbar-inner">
+  </div>
+</nav> {% endcomment %}
+
+    <form onSubmit=" return check();" action="/loginaction/">
+      <div class="form-group">
+        
+        <input type="text" placeholder="username" name="username" required>
+      </div>
+
+      <div class="form-group">
+       
+        <input type="text" placeholder="password" name="password" required>
+      </div>
+
+      <button type="submit">login</button>
+    </form>
+  </div>
+
+  {% comment %} <footer>
+    <p>© 2025 Accuracy System — All Rights Reserved</p>
+  </footer> {% endcomment %}
+
+</body>
+</html>

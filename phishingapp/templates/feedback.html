@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   {% load static %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback Form</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body style="background-image:url('/static/img/fed3.jpg'); background-size:cover; background-repeat:no-repeat; background-attachment:fixed;">
+
+  
+<nav class="navbar">
+  <!-- <div class="navbar-inner"> -->
+  
+    <div class="nav-spacer"></div>
+
+      <ul class="nav-links1">
+        <li><a href="/userpage/">Home</a></li>
+        {% comment %} <li><a href="/About">About</a></li>
+        <li><a href="/Contact/">Contact</a></li>
+        <li><a href="/feedback/">Feedback</a></li> {% endcomment %}
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- FEEDBACK CARD -->
+  <div class="feedback-box">
+    <h2>Share Your Feedback</h2>
+    <p class="subtitle">We value your thoughts</p>
+
+    <form action="/feedbackaction/" onSubmit="return check();">
+
+      <div class="input-field">
+        <label>Name</label>
+        <input type="text" placeholder="Enter your name"   name="fname" id="dname" required>
+      </div>
+
+      <div class="input-field">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="input-field">
+        <label>Your Feedback</label>
+        <textarea rows="4" name="feedback" placeholder="Write your feedback..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Feedback</button>
+
+    </form>
+  </div>
+
+  
+  <!-- Footer -->
+  {% comment %} <footer>
+    <p>© 2025 Accuracy System — All Rights Reserved</p>
+  </footer> {% endcomment %}
+
+</body>
+
+<script type="text/javascript">
+  function check(){
+    var letters=/^[a-z  A-Z]+$/;
+    if(!document.getElementById("dname").value.match(letters))
+    {
+      alert('user name contains only alphabet spaces and underscore');
+      return false;
+
+    }
+    else
+    {
+      return true;
+    }
+  }
+
+</script>
+</html>

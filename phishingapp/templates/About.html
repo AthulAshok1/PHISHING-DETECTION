@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>About</title>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="abt-body">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <ul class="nav-links1">
+    <li><a href="#" id="homeLink">Home</a></li>
+    
+  </ul>
+</nav>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section class="about-section">
+
+  <!-- LEFT IMAGE -->
+  <div class="about-left">
+    <img src="/static/img/bb2.jpg" alt="Project Image">
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="about-right">
+
+    <span class="tag">PHISHING DETECTION SYSTEM</span>
+
+    <h1>About Our System</h1>
+
+    <p>
+      Our Phishing Detection System is designed to identify and prevent
+      malicious websites that attempt to steal sensitive user information.
+      By analyzing URL patterns and security indicators, the system helps
+      users stay safe while browsing online.
+    </p>
+
+    <p>
+      This platform focuses on providing accurate detection, fast analysis,
+      and a user-friendly interface. It ensures users can easily verify the
+      safety of any website before interacting with it.
+    </p>
+
+    <!-- FEATURES -->
+    <div class="feature-grid">
+      <div>✔ Real-time URL analysis</div>
+      <div>✔ Phishing detection alerts</div>
+      <div>✔ Accuracy visualization</div>
+      <div>✔ User-friendly dashboard</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===== FOOTER ===== -->
+{% comment %} <footer>
+  <p>© 2025 Accuracy System — All Rights Reserved</p>
+</footer> {% endcomment %}
+
+<!-- DYNAMIC HOME LINK -->
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const from = params.get("from");
+
+  const homeLink = document.getElementById("homeLink");
+
+  if (from === "user") {
+    homeLink.href = "/userpage/";
+  } else {
+    homeLink.href = "/index/";
+  }
+</script>
+
+</body>
+</html>
